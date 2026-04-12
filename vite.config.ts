@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import basicSsl from "@vitejs/plugin-basic-ssl";
 import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 import glsl from "vite-plugin-glsl";
@@ -31,6 +32,8 @@ export default defineConfig(({ mode }) => {
         include: ["**/*.glsl"],
       }),
 
+      ...(process.env.VITE_HTTPS === "true" ? [basicSsl()] : []),
+
       dts({ outDir: "dist/types" }),
       {
         name: "serve-node-modules-alias",
@@ -38,7 +41,7 @@ export default defineConfig(({ mode }) => {
           const baseUrlPath = "/examples/js/vendor/";
 
           server.middlewares.use((req, res, next) => {
-            if (!req.url.startsWith(baseUrlPath)) return next();
+            if (!req.url?.startsWith(baseUrlPath)) return next();
 
             const relModulePath = req.url.slice(baseUrlPath.length); // safe substring
             const absPath = path.resolve("node_modules", relModulePath);

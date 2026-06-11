@@ -1178,7 +1178,12 @@ export class SplatPager {
           data.extra.sh3a as Uint32Array,
           data.extra.sh3b as Uint32Array,
         ];
-        shArrays.length = shArrays.findIndex((sh) => !sh);
+        // Truncate at the first missing SH band; findIndex returns -1 when all
+        // bands are present, which must keep the full array (length = -1 throws).
+        const firstMissingExtSh = shArrays.findIndex((sh) => !sh);
+        if (firstMissingExtSh >= 0) {
+          shArrays.length = firstMissingExtSh;
+        }
         this.newUploads.push({
           page,
           numSplats,
@@ -1193,7 +1198,10 @@ export class SplatPager {
           data.extra.sh2 as Uint32Array,
           data.extra.sh3 as Uint32Array,
         ];
-        shArrays.length = shArrays.findIndex((sh) => !sh);
+        const firstMissingSh = shArrays.findIndex((sh) => !sh);
+        if (firstMissingSh >= 0) {
+          shArrays.length = firstMissingSh;
+        }
         this.newUploads.push({
           page,
           numSplats,

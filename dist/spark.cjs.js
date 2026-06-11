@@ -11773,7 +11773,10 @@ const _SplatPager = class _SplatPager {
           data.extra.sh3a,
           data.extra.sh3b
         ];
-        shArrays.length = shArrays.findIndex((sh) => !sh);
+        const firstMissingExtSh = shArrays.findIndex((sh) => !sh);
+        if (firstMissingExtSh >= 0) {
+          shArrays.length = firstMissingExtSh;
+        }
         this.newUploads.push({
           page,
           numSplats,
@@ -11788,7 +11791,10 @@ const _SplatPager = class _SplatPager {
           data.extra.sh2,
           data.extra.sh3
         ];
-        shArrays.length = shArrays.findIndex((sh) => !sh);
+        const firstMissingSh = shArrays.findIndex((sh) => !sh);
+        if (firstMissingSh >= 0) {
+          shArrays.length = firstMissingSh;
+        }
         this.newUploads.push({
           page,
           numSplats,
